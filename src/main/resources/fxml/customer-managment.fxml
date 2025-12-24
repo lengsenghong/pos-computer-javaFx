@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.num.edu.pos_computer_num.controller.CustomerController">
+
+    <left>
+        <fx:include source="components/sidebar.fxml"/>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox spacing="30" style="-fx-padding: 35 40; -fx-background-color: #f5f7fa;">
+
+            <!-- Top Section -->
+            <HBox alignment="CENTER_LEFT" spacing="20">
+
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="👥 Customer Management"
+                           style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                    <Label text="Manage and view customer information"
+                           style="-fx-font-size: 14px; -fx-text-fill: #6b7280;"/>
+                </VBox>
+
+                <Button text="➕ Add Customer" onAction="#handleAddCustomer"
+                        styleClass="primary-btn"
+                        style="-fx-background-color: #10b981; -fx-text-fill: white;
+                               -fx-background-radius: 12; -fx-padding: 14 28;
+                               -fx-font-weight: bold;"/>
+
+            </HBox>
+
+            <!-- Statistics Cards -->
+            <HBox spacing="20">
+
+                <VBox spacing="10" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-background-radius: 14;
+                             -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 10,0,0,4);">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="👥" style="-fx-font-size: 32px;"/>
+                        <VBox spacing="4">
+                            <Label text="Total Customers" style="-fx-text-fill: #6b7280; -fx-font-size: 13px;"/>
+                            <Label fx:id="totalCustomersLabel" text="0"
+                                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="10" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-background-radius: 14;
+                             -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 10,0,0,4);">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="✅" style="-fx-font-size: 32px;"/>
+                        <VBox spacing="4">
+                            <Label text="Active Customers" style="-fx-text-fill: #6b7280; -fx-font-size: 13px;"/>
+                            <Label fx:id="activeCustomersLabel" text="0"
+                                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="10" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-background-radius: 14;
+                             -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 10,0,0,4);">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="📅" style="-fx-font-size: 32px;"/>
+                        <VBox spacing="4">
+                            <Label text="Joined This Month" style="-fx-text-fill: #6b7280; -fx-font-size: 13px;"/>
+                            <Label fx:id="monthlyCustomersLabel" text="0"
+                                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+            </HBox>
+
+            <!-- Search + Filters -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+
+                <HBox spacing="12" alignment="CENTER_LEFT"
+                      style="-fx-background-color: white; -fx-background-radius: 12;
+                             -fx-padding: 12 18; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8,0,0,3);"
+                      HBox.hgrow="ALWAYS">
+                    <Label text="🔍" style="-fx-font-size: 20px;"/>
+                    <TextField fx:id="searchField"
+                               promptText="Search customer..."
+                               onKeyReleased="#handleSearch"
+                               style="-fx-background-color: transparent; -fx-border-color: transparent;"
+                               HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <ComboBox fx:id="filterCombo" promptText="📊 All Customers"
+                          onAction="#handleFilter"
+                          style="-fx-background-radius: 10; -fx-padding: 10;"
+                          prefWidth="180"/>
+
+                <Button onAction="#handleRefresh"
+                        style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 10 15;">
+                    <graphic>
+                        <Label text="🔄" style="-fx-font-size: 20px;"/>
+                    </graphic>
+                </Button>
+
+            </HBox>
+
+            <!-- Customers Table -->
+            <TableView fx:id="customersTable"
+                       VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 20;">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="#️⃣ ID" prefWidth="60"/>
+                    <TableColumn fx:id="nameColumn" text="👤 Name" prefWidth="180"/>
+                    <TableColumn fx:id="phoneColumn" text="📱 Phone" prefWidth="140"/>
+                    <TableColumn fx:id="emailColumn" text="📧 Email" prefWidth="220"/>
+                    <TableColumn fx:id="addressColumn" text="🏠 Address" prefWidth="250"/>
+                    <TableColumn fx:id="ordersColumn" text="🛒 Orders" prefWidth="90"/>
+                    <TableColumn fx:id="totalSpentColumn" text="💰 Total Spent" prefWidth="120"/>
+                    <TableColumn fx:id="createdColumn" text="📅 Member Since" prefWidth="150"/>
+                    <TableColumn fx:id="actionsColumn" text="⚙️ Actions" prefWidth="120"/>
+                </columns>
+
+                <placeholder>
+                    <VBox alignment="CENTER" spacing="12" style="-fx-padding: 50;">
+                        <Label text="👥" style="-fx-font-size: 64px;"/>
+                        <Label text="No customers found" style="-fx-text-fill: #6b7280; -fx-font-size: 16px;"/>
+                        <Label text="Add your first customer to get started" style="-fx-text-fill: #9ca3af; -fx-font-size: 13px;"/>
+                    </VBox>
+                </placeholder>
+            </TableView>
+
+            <!-- Pagination -->
+            <HBox alignment="CENTER" spacing="15">
+
+                <Label fx:id="paginationLabel"
+                       text="Showing 0 of 0 customers"
+                       style="-fx-text-fill: #6b7280; -fx-font-size: 13px;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox spacing="10">
+                    <Button fx:id="prevButton" text="◀️ Previous" onAction="#handlePrevPage"
+                            style="-fx-background-color: white; -fx-border-color: #e5e7eb;
+                                   -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 8 20;"/>
+
+                    <Label fx:id="pageLabel" text="Page 1"
+                           style="-fx-font-weight: bold; -fx-text-fill: #1f2937; -fx-font-size: 14px;"/>
+
+                    <Button fx:id="nextButton" text="Next ▶️" onAction="#handleNextPage"
+                            styleClass="primary-btn"
+                            style="-fx-padding: 8 20;"/>
+                </HBox>
+
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

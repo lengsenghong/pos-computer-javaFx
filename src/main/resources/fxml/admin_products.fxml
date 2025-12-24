@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.num.edu.pos_computer_num.controller.AdminProductController">
+
+    <left>
+        <fx:include source="components/sidebar.fxml"/>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox spacing="30" style="-fx-padding: 40;">
+
+            <!-- Top Bar -->
+            <HBox alignment="CENTER_LEFT" spacing="20">
+
+                <!-- Back Button -->
+                <Button onAction="#handleBackToDashboard"
+                        style="-fx-background-color: transparent; -fx-cursor: hand;">
+                    <graphic>
+                        <Label text="⬅️"
+                               style="-fx-font-size: 24px;"/>
+                    </graphic>
+                </Button>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Notification Icon -->
+                <Button style="-fx-background-color: transparent; -fx-cursor: hand;">
+                    <graphic>
+                        <Label text="🔔" style="-fx-font-size: 20px;"/>
+                    </graphic>
+                </Button>
+
+                <!-- Avatar -->
+                <StackPane styleClass="avatar-circle"
+                           style="-fx-background-color: #3b82f6;
+                                  -fx-background-radius: 50%;">
+                    <Label fx:id="userAvatarLabel"
+                           text="A"
+                           style="-fx-text-fill: white;
+                                  -fx-font-weight: bold;
+                                  -fx-font-size: 16px;"/>
+                </StackPane>
+
+            </HBox>
+
+            <!-- Category Management -->
+            <HBox alignment="CENTER_RIGHT">
+                <Button text="➕ Add New Category"
+                        onAction="#handleAddCategory"
+                        styleClass="primary-btn"
+                        style="-fx-background-color: #3b82f6;
+                               -fx-text-fill: white;
+                               -fx-background-radius: 8;
+                               -fx-padding: 10 18;
+                               -fx-font-weight: bold;"/>
+            </HBox>
+
+            <!-- Category Scroll -->
+            <ScrollPane fitToHeight="true"
+                        styleClass="scroll-clear"
+                        hbarPolicy="NEVER"
+                        vbarPolicy="NEVER">
+
+                <HBox fx:id="categoryContainer"
+                      spacing="18"
+                      style="-fx-padding: 10 0;">
+
+                    <!-- ACTIVE TILE -->
+                    <VBox spacing="8"
+                          alignment="CENTER"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 14;
+                                 -fx-padding: 20;
+                                 -fx-border-color: #3b82f6;
+                                 -fx-border-width: 1.5;
+                                 -fx-border-radius: 14;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10,0,0,3);">
+                        <Label text="📦"
+                               style="-fx-font-size: 32px;"/>
+                        <Label text="All"
+                               style="-fx-text-fill: #1e293b;
+                                      -fx-font-size: 15px;
+                                      -fx-font-weight: bold;"/>
+                        <Label fx:id="allCountLabel"
+                               text="0 items"
+                               style="-fx-text-fill: #64748b;
+                                      -fx-font-size: 13px;"/>
+                    </VBox>
+
+                </HBox>
+
+            </ScrollPane>
+
+            <!-- Add Item Button -->
+            <HBox alignment="CENTER_RIGHT">
+                <Button text="➕ Add Item"
+                        onAction="#handleAddProduct"
+                        style="-fx-background-color: #10b981;
+                               -fx-text-fill: white;
+                               -fx-background-radius: 8;
+                               -fx-padding: 10 18;
+                               -fx-font-weight: bold;"/>
+            </HBox>
+
+            <!-- Search + Filters -->
+            <HBox spacing="14">
+
+                <TextField fx:id="searchField"
+                           promptText="🔍 Search products..."
+                           onKeyReleased="#handleSearch"
+                           style="-fx-background-color: white;
+                                  -fx-background-radius: 8;
+                                  -fx-padding: 10;
+                                  -fx-border-color: #cbd5e1;
+                                  -fx-border-radius: 8;
+                                  -fx-text-fill: #334155;"
+                           prefWidth="380"/>
+
+                <ComboBox fx:id="categoryFilterCombo"
+                          promptText="📁 Category"
+                          onAction="#handleCategoryFilter"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 8;
+                                 -fx-padding: 8;
+                                 -fx-border-color: #cbd5e1;
+                                 -fx-border-radius: 8;"
+                          prefWidth="200"/>
+
+                <ComboBox fx:id="statusFilterCombo"
+                          promptText="📊 Status"
+                          onAction="#handleStatusFilter"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 8;
+                                 -fx-padding: 8;
+                                 -fx-border-color: #cbd5e1;
+                                 -fx-border-radius: 8;"
+                          prefWidth="150"/>
+
+            </HBox>
+
+            <!-- Product Table -->
+            <TableView fx:id="productsTable"
+                       VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: white;
+                              -fx-background-radius: 12;
+                              -fx-border-color: #e2e8f0;
+                              -fx-border-radius: 12;
+                              -fx-padding: 8;
+                              -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10,0,0,3);">
+
+                <columns>
+
+                    <TableColumn fx:id="checkColumn" prefWidth="50" text="">
+                        <graphic>
+                            <CheckBox fx:id="selectAllCheckbox"/>
+                        </graphic>
+                    </TableColumn>
+
+                    <TableColumn fx:id="numberColumn" prefWidth="60" text="#"/>
+                    <TableColumn fx:id="imageColumn" prefWidth="110" text="🖼️ Image"/>
+                    <TableColumn fx:id="nameColumn" prefWidth="180" text="📝 Name"/>
+                    <TableColumn fx:id="brandColumn" prefWidth="200" text="🏷️ Brand/Description"/>
+                    <TableColumn fx:id="skuColumn" prefWidth="140" text="🔢 SKU"/>
+                    <TableColumn fx:id="stockColumn" prefWidth="110" text="📊 Stock"/>
+                    <TableColumn fx:id="categoryColumn" prefWidth="140" text="📁 Category"/>
+                    <TableColumn fx:id="priceColumn" prefWidth="120" text="💰 Price"/>
+                    <TableColumn fx:id="statusColumn" prefWidth="120" text="✅ Status"/>
+                    <TableColumn fx:id="actionsColumn" prefWidth="150" text="⚙️ Actions"/>
+
+                </columns>
+
+                <placeholder>
+                    <VBox alignment="CENTER" spacing="15" style="-fx-padding: 40;">
+                        <Label text="📦" style="-fx-font-size: 64px;"/>
+                        <Label text="No products found"
+                               style="-fx-text-fill: #94a3b8;
+                                      -fx-font-size: 14px;
+                                      -fx-padding: 20;"/>
+                    </VBox>
+                </placeholder>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

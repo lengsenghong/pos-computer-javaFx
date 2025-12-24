@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.num.edu.pos_computer_num.controller.SettingsController">
+
+    <left>
+        <fx:include source="components/sidebar.fxml"/>
+    </left>
+
+    <!-- MAIN SETTINGS CONTENT -->
+    <center>
+        <VBox spacing="30" style="-fx-padding: 40; -fx-background-color: #f8fafc;">
+
+            <!-- Header -->
+            <Label text="⚙️ Settings"
+                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+
+            <HBox spacing="30">
+
+                <!-- LEFT MENU CARD -->
+                <VBox spacing="12" style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 25; -fx-min-width: 250;
+                                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 2);">
+
+                    <HBox alignment="CENTER_LEFT" spacing="12"
+                          style="-fx-background-color: #38bdf8; -fx-background-radius: 8; -fx-padding: 12; -fx-cursor: hand;"
+                          onMouseClicked="#handleMyProfile">
+                        <Label text="👤" style="-fx-font-size: 18px;"/>
+                        <Label text="My Profile"
+                               style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12"
+                          style="-fx-padding: 12; -fx-cursor: hand;"
+                          onMouseClicked="#handleManageAccess">
+                        <Label text="🔐" style="-fx-font-size: 18px;"/>
+                        <Label text="Manage Access" style="-fx-text-fill: #64748b; -fx-font-size: 14px;"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- RIGHT PROFILE CARD -->
+                <VBox spacing="25" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 40;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 2);">
+
+                    <Label text="Personal Information"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+
+                    <!-- Avatar + name -->
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <StackPane style="-fx-background-color: #38bdf8; -fx-background-radius: 50; -fx-min-width: 80; -fx-min-height: 80;">
+                            <Label text="👤" style="-fx-font-size: 40px;"/>
+                        </StackPane>
+
+                        <VBox spacing="5">
+                            <Label fx:id="userNameLabel" text="User Name"
+                                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                            <Label fx:id="userRoleLabel" text="Role"
+                                   style="-fx-font-size: 15px; -fx-text-fill: #64748b;"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Form fields -->
+                    <VBox spacing="18">
+
+                        <VBox spacing="5">
+                            <Label text="📝 Full Name" style="-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                            <TextField fx:id="firstNameField"
+                                       style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 12;"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="📧 Email" style="-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                            <TextField fx:id="emailField"
+                                       style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 12;"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="🏠 Address" style="-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                            <TextField fx:id="addressField"
+                                       style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 12;"/>
+                        </VBox>
+
+                        <HBox spacing="15">
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="🔑 New Password" style="-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                                <PasswordField fx:id="newPasswordField"
+                                               promptText="Leave empty to keep current"
+                                               style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 12;"/>
+                            </VBox>
+
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="🔑 Confirm Password" style="-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                                <PasswordField fx:id="confirmPasswordField"
+                                               promptText="Confirm new password"
+                                               style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 12;"/>
+                            </VBox>
+                        </HBox>
+
+                    </VBox>
+
+                    <!-- Buttons -->
+                    <HBox spacing="15" alignment="CENTER_RIGHT">
+                        <Button text="🗑️ Discard Changes"
+                                onAction="#handleDiscard"
+                                style="-fx-background-color: transparent; -fx-text-fill: #64748b;
+                                       -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-padding: 12 25; -fx-cursor: hand;"/>
+
+                        <Button text="💾 Save Changes"
+                                onAction="#handleSave"
+                                style="-fx-background-color: #38bdf8; -fx-text-fill: white;
+                                       -fx-background-radius: 8; -fx-padding: 12 30; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                    </HBox>
+
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

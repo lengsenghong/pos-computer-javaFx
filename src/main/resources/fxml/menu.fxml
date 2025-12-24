@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.num.edu.pos_computer_num.controller.MenuController">
+
+
+    <!-- ============================================================
+         LEFT SIDEBAR (Unified with Dashboard Style)
+         ============================================================ -->
+    <left>
+        <!-- Just this one line! -->
+        <fx:include source="components/sidebar.fxml"/>
+    </left>
+
+
+    <!-- ============================================================
+         MAIN CONTENT — Clean White Layout
+         ============================================================ -->
+    <center>
+        <VBox spacing="25" style="-fx-padding: 30; -fx-background-color: #f8fafc;">
+
+            <!-- Search + Cart -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+
+                <!-- Search Box -->
+                <HBox spacing="10" alignment="CENTER_LEFT"
+                      style="-fx-background-color: #f1f5f9;
+                             -fx-padding: 12 20;
+                             -fx-background-radius: 25;
+                             -fx-min-width: 420;">
+                    <Text text="🔍" style="-fx-font-size: 16px; -fx-fill: #6b7280;"/>
+                    <TextField fx:id="searchField"
+                               promptText="Search products..."
+                               style="-fx-background-color: transparent; -fx-font-size: 15px;"
+                               HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Cart -->
+                <Button onAction="#handleCart"
+                        style="-fx-background-color: #f9fafb;
+                               -fx-background-radius: 25;
+                               -fx-padding: 10 20;
+                               -fx-border-color: #e5e7eb;">
+                    <graphic>
+                        <HBox spacing="8" alignment="CENTER">
+                            <Text text="🛒" style="-fx-font-size: 18px;"/>
+                            <Label text="Cart" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+                            <!-- Cart Count -->
+                            <Label fx:id="cartCountLabel"
+                                   text="0"
+                                   visible="false"
+                                   styleClass="cart-badge"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+
+            </HBox>
+
+
+            <!-- Category Tiles (Bigger Height + Modern spacing) -->
+            <ScrollPane fitToHeight="true"
+                        hbarPolicy="NEVER"
+                        vbarPolicy="NEVER"
+                        style="-fx-background-color: transparent;">
+                <HBox fx:id="categoryTilesContainer"
+                      spacing="18"
+                      style="-fx-padding: 15 0;"
+                      prefHeight="140">
+                </HBox>
+            </ScrollPane>
+
+
+            <!-- Product Grid -->
+            <ScrollPane fitToWidth="true"
+                        fitToHeight="true"
+                        VBox.vgrow="ALWAYS"
+                        style="-fx-background-color: transparent;">
+                <FlowPane fx:id="productsContainer"
+                          hgap="25" vgap="25"
+                          style="-fx-padding: 10;">
+                </FlowPane>
+            </ScrollPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>

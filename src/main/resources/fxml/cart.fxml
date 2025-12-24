@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.num.edu.pos_computer_num.controller.CartController"
+            prefWidth="1200" prefHeight="800"
+            style="-fx-background-color: #f5f5f5;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: white; -fx-padding: 20 30;">
+            <Button text="←" onAction="#handleContinueShopping"
+                    style="-fx-background-color: #2C3E50; -fx-text-fill: white; -fx-font-size: 18px; -fx-background-radius: 50; -fx-min-width: 40; -fx-min-height: 40;"/>
+            <Label text="Shopping Cart" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="itemCountLabel" text="0 items" style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding: 30;">
+            <!-- Cart Items Table -->
+            <TableView fx:id="cartTable" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: white; -fx-background-radius: 10;">
+                <columns>
+                    <TableColumn fx:id="imageColumn" text="Image" prefWidth="100"/>
+                    <TableColumn fx:id="nameColumn" text="Product Name" prefWidth="250"/>
+                    <TableColumn fx:id="modelColumn" text="Model/Brand" prefWidth="150"/>
+                    <TableColumn fx:id="quantityColumn" text="Quantity" prefWidth="150"/>
+                    <TableColumn fx:id="priceColumn" text="Unit Price" prefWidth="120"/>
+                    <TableColumn fx:id="totalColumn" text="Total" prefWidth="120"/>
+                    <TableColumn fx:id="actionsColumn" text="Action" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <!-- Cart Summary -->
+            <HBox spacing="30" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 25;">
+                <!-- Left Side: Buttons -->
+                <VBox spacing="15" HBox.hgrow="ALWAYS">
+                    <Button fx:id="clearCartButton" text="Clear Cart" onAction="#handleClearCart"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 12 30; -fx-background-radius: 8; -fx-cursor: hand;"
+                            maxWidth="200"/>
+                </VBox>
+
+                <!-- Right Side: Totals -->
+                <VBox spacing="15" alignment="CENTER_RIGHT" prefWidth="350"
+                      style="-fx-border-color: #ecf0f1; -fx-border-width: 2; -fx-border-radius: 8; -fx-padding: 20;">
+                    <HBox spacing="20" alignment="CENTER_RIGHT">
+                        <Label text="Subtotal:" style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;"/>
+                        <Label fx:id="subtotalLabel" text="0.00" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+                    </HBox>
+
+                    <HBox spacing="20" alignment="CENTER_RIGHT">
+                        <Label text="Tax (10%):" style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;"/>
+                        <Label fx:id="taxLabel" text="0.00" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+                    </HBox>
+
+                    <Separator prefWidth="300"/>
+
+                    <HBox spacing="20" alignment="CENTER_RIGHT">
+                        <Label text="Total:" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+                        <Label fx:id="totalLabel" text="0.00" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <!-- Action Buttons -->
+            <HBox spacing="20" alignment="CENTER_RIGHT">
+                <Button fx:id="continueShoppingButton" text="Continue Shopping" onAction="#handleContinueShopping"
+                        style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 15 40; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                <Button fx:id="proceedCheckoutButton" text="Proceed to Checkout" onAction="#handleProceedCheckout"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 15 40; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

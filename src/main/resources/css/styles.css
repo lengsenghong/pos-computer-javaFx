@@ -1,0 +1,426 @@
+.material-icons {
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+}
+
+/* ============================================================
+   GLOBAL THEME - Modern Color Palette
+   ============================================================ */
+
+.root {
+    -fx-font-family: "Inter", "Segoe UI", "SF Pro", "Roboto", Arial;
+    -fx-font-size: 14px;
+    -fx-font-smoothing-type: gray;
+
+    /* Brand Colors */
+    -fx-primary: #3b82f6;
+    -fx-primary-dark: #2563eb;
+    -fx-primary-light: #60a5fa;
+
+    -fx-secondary: #8b5cf6;
+    -fx-accent: #06b6d4;
+
+    /* Status Colors */
+    -fx-success: #10b981;
+    -fx-success-light: #34d399;
+    -fx-warning: #f59e0b;
+    -fx-danger: #ef4444;
+    -fx-info: #06b6d4;
+
+    /* Neutral Colors */
+    -fx-white: #ffffff;
+    -fx-gray-50: #f9fafb;
+    -fx-gray-100: #f3f4f6;
+    -fx-gray-200: #e5e7eb;
+    -fx-gray-300: #d1d5db;
+    -fx-gray-400: #9ca3af;
+    -fx-gray-500: #6b7280;
+    -fx-gray-600: #4b5563;
+    -fx-gray-700: #374151;
+    -fx-gray-800: #1f2937;
+    -fx-gray-900: #111827;
+
+    /* Dark Theme */
+    -fx-dark-bg: #0f172a;
+    -fx-dark-surface: #1e293b;
+    -fx-dark-border: #334155;
+
+    /* Shadows */
+    -fx-shadow-sm: dropshadow(gaussian, rgba(0,0,0,0.05), 2, 0, 0, 1);
+    -fx-shadow-md: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);
+    -fx-shadow-lg: dropshadow(gaussian, rgba(0,0,0,0.15), 15, 0, 0, 5);
+    -fx-shadow-xl: dropshadow(gaussian, rgba(0,0,0,0.25), 25, 0, 0, 10);
+
+    /* Transitions */
+    -fx-transition-fast: 150ms;
+    -fx-transition-base: 300ms;
+    -fx-transition-slow: 500ms;
+}
+
+/* ============================================================
+   MODERN SIDEBAR - Glassmorphism Style
+   ============================================================ */
+
+.sidebar-container {
+    -fx-background-color: linear-gradient(to bottom, #0f172a, #1e293b);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 20, 0, 5, 0);
+}
+
+/* Sidebar Navigation Button - Default */
+.sidebar-nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 16 20;
+    -fx-cursor: hand;
+    -fx-background-radius: 14;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-effect: null;
+}
+
+/* Sidebar Navigation Button - Hover with Glow */
+.sidebar-nav-btn:hover {
+    -fx-background-color: rgba(59, 130, 246, 0.12);
+    -fx-translate-x: 6;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.4), 15, 0, 0, 0);
+}
+
+.sidebar-nav-btn:hover .sidebar-icon {
+    -fx-fill: #60a5fa;
+    -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 0.8), 12, 0, 0, 0);
+}
+
+.sidebar-nav-btn:hover .sidebar-label {
+    -fx-text-fill: #60a5fa;
+    -fx-font-weight: 600;
+}
+
+/* Sidebar Navigation Button - Pressed */
+.sidebar-nav-btn:pressed {
+    -fx-background-color: rgba(59, 130, 246, 0.18);
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+/* Sidebar Navigation Button - Active with Gradient */
+.sidebar-nav-btn-active {
+    -fx-background-color: rgba(59, 130, 246, 0.2);
+    -fx-text-fill: white;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 16 20;
+    -fx-cursor: hand;
+    -fx-background-radius: 14;
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 0 0 0 4;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.5), 15, 0, 0, 0);
+}
+
+.sidebar-nav-btn-active .sidebar-icon {
+    -fx-fill: #60a5fa;
+    -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 1), 15, 0, 0, 0);
+}
+
+.sidebar-nav-btn-active .sidebar-label {
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.3), 2, 0, 0, 0);
+}
+
+/* Sidebar Icons & Labels */
+.sidebar-icon {
+    -fx-font-size: 22px;
+    -fx-fill: #94a3b8;
+}
+
+.sidebar-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+/* Logout Button with Gradient */
+.sidebar-logout-btn {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-alignment: CENTER;
+    -fx-padding: 16 20;
+    -fx-cursor: hand;
+    -fx-background-radius: 14;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.5), 15, 0, 0, 3);
+}
+
+.sidebar-logout-btn:hover {
+    -fx-background-color: #dc2626;
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.7), 20, 0, 0, 5);
+}
+
+.sidebar-logout-btn:pressed {
+    -fx-background-color: #b91c1c;
+    -fx-scale-x: 0.96;
+    -fx-scale-y: 0.96;
+}
+
+.sidebar-label-danger {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+}
+
+/* User Info Card */
+.sidebar-user-card {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 2);
+}
+
+.sidebar-user-card:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.3), 12, 0, 0, 3);
+}
+
+/* ============================================================
+   MODERN BUTTONS - Premium Design
+   ============================================================ */
+
+/* Primary Button */
+.primary-btn {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-padding: 12 28;
+    -fx-background-radius: 12;
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.4), 12, 0, 0, 4);
+}
+
+.primary-btn:hover {
+    -fx-background-color: #2563eb;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.6), 18, 0, 0, 6);
+}
+
+.primary-btn:pressed {
+    -fx-background-color: #1d4ed8;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* Success Button */
+.success-btn {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+    -fx-padding: 12 28;
+    -fx-background-radius: 12;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.4), 12, 0, 0, 4);
+}
+
+.success-btn:hover {
+    -fx-background-color: #059669;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.6), 18, 0, 0, 6);
+}
+
+/* Danger Button */
+.danger-btn {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-padding: 12 28;
+    -fx-background-radius: 12;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.4), 12, 0, 0, 4);
+}
+
+.danger-btn:hover {
+    -fx-background-color: #dc2626;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.6), 18, 0, 0, 6);
+}
+
+/* Secondary Button (Outlined) */
+.secondary-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #3b82f6;
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12 28;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.secondary-btn:hover {
+    -fx-background-color: rgba(59, 130, 246, 0.1);
+    -fx-border-color: #2563eb;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Back Button (Circular) */
+.back-btn {
+    -fx-background-color: #f3f4f6;
+    -fx-background-radius: 50;
+    -fx-pref-width: 48;
+    -fx-pref-height: 48;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);
+}
+
+.back-btn:hover {
+    -fx-background-color: #e5e7eb;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 12, 0, 0, 3);
+}
+
+/* ============================================================
+   MODERN INPUT FIELDS - Floating Labels Style
+   ============================================================ */
+
+.input-field {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 2;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 14 18;
+    -fx-font-size: 14px;
+    -fx-text-fill: #1f2937;
+    -fx-prompt-text-fill: #9ca3af;
+}
+
+.input-field:focused {
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 2;
+    -fx-background-color: #f9fafb;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.2), 12, 0, 0, 0);
+}
+
+.input-field:hover {
+    -fx-border-color: #d1d5db;
+}
+
+/* Search Input with Icon */
+.search-field {
+    -fx-background-color: #f3f4f6;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 12 18 12 45;
+    -fx-font-size: 14px;
+    -fx-prompt-text-fill: #9ca3af;
+}
+
+.search-field:focused {
+    -fx-background-color: white;
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.2), 12, 0, 0, 0);
+}
+
+/* ============================================================
+   REST OF YOUR STYLES CONTINUE HERE...
+   (Keep all your existing styles for tables, cards, etc.)
+   ============================================================ */
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f9fafb;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-text-fill: #374151;
+    -fx-padding: 14 12;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 0 0 2 0;
+}
+
+.table-view .table-row-cell {
+    -fx-padding: 12;
+    -fx-border-color: #f3f4f6;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #1e40af;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #f0f9ff;
+    -fx-cursor: hand;
+}
+
+/* Badges */
+.badge {
+    -fx-background-radius: 12;
+    -fx-padding: 4 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}
+
+.badge-success {
+    -fx-background-color: #d1fae5;
+    -fx-text-fill: #065f46;
+}
+
+.badge-warning {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #92400e;
+}
+
+.badge-danger {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #991b1b;
+}
+
+/* Utility Classes */
+.rounded { -fx-background-radius: 8; -fx-border-radius: 8; }
+.rounded-lg { -fx-background-radius: 12; -fx-border-radius: 12; }
+.rounded-xl { -fx-background-radius: 16; -fx-border-radius: 16; }
+.rounded-full { -fx-background-radius: 50; -fx-border-radius: 50; }
+
+.shadow-sm { -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 4, 0, 0, 1); }
+.shadow { -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2); }
+.shadow-lg { -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 20, 0, 0, 5); }
+
+.text-primary { -fx-text-fill: #3b82f6; }
+.text-success { -fx-text-fill: #10b981; }
+.text-danger { -fx-text-fill: #ef4444; }
+.text-warning { -fx-text-fill: #f59e0b; }
+.text-muted { -fx-text-fill: #6b7280; }
+
+.bg-primary { -fx-background-color: #3b82f6; }
+.bg-success { -fx-background-color: #10b981; }
+.bg-danger { -fx-background-color: #ef4444; }
+.bg-light { -fx-background-color: #f9fafb; }
+.bg-white { -fx-background-color: white; }

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.num.edu.pos_computer_num.controller.InvoiceController"
+            style="-fx-background-color: white;">
+
+    <center>
+        <VBox fx:id="invoiceContainer" spacing="30" alignment="TOP_CENTER"
+              style="-fx-background-color: white; -fx-padding: 40 60;">
+
+            <!-- INVOICE Title -->
+            <Label text="INVOICE"
+                   style="-fx-font-size: 48px; -fx-font-weight: bold; -fx-text-fill: black;">
+                <font>
+                    <Font name="System Bold" size="48"/>
+                </font>
+            </Label>
+
+            <!-- Client and Invoice Information Grid -->
+            <GridPane hgap="150" vgap="12" alignment="CENTER" style="-fx-padding: 20 0;">
+
+                <!-- Left Side - Client Information -->
+                <VBox spacing="12" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Client Name:" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 120;">
+                            <font><Font name="System Bold" size="16"/></font>
+                        </Label>
+                        <Label fx:id="clientNameLabel" text="Meng Pitola" style="-fx-font-size: 16px;">
+                            <font><Font size="16"/></font>
+                        </Label>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Contact No:" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 120;">
+                            <font><Font name="System Bold" size="16"/></font>
+                        </Label>
+                        <Label fx:id="contactNoLabel" text="087988899" style="-fx-font-size: 16px;">
+                            <font><Font size="16"/></font>
+                        </Label>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Email:" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 120;">
+                            <font><Font name="System Bold" size="16"/></font>
+                        </Label>
+                        <Label fx:id="emailLabel" text="tolameng@gmail.com" style="-fx-font-size: 16px;">
+                            <font><Font size="16"/></font>
+                        </Label>
+                    </HBox>
+                </VBox>
+
+                <!-- Right Side - Invoice Information -->
+                <VBox spacing="12" GridPane.columnIndex="1" GridPane.rowIndex="0" alignment="CENTER_LEFT">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Batch No:" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 140;">
+                            <font><Font name="System Bold" size="16"/></font>
+                        </Label>
+                        <Label fx:id="batchNoLabel" text="157820" style="-fx-font-size: 16px;">
+                            <font><Font size="16"/></font>
+                        </Label>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Date:" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 140;">
+                            <font><Font name="System Bold" size="16"/></font>
+                        </Label>
+                        <Label fx:id="dateLabel" text="10/12/2025" style="-fx-font-size: 16px;">
+                            <font><Font size="16"/></font>
+                        </Label>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Service by:" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 140;">
+                            <font><Font name="System Bold" size="16"/></font>
+                        </Label>
+                        <Label fx:id="serviceByLabel" text="Cashier" style="-fx-font-size: 16px;">
+                            <font><Font size="16"/></font>
+                        </Label>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Payment Type:" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 140;">
+                            <font><Font name="System Bold" size="16"/></font>
+                        </Label>
+                        <Label fx:id="paymentTypeLabel" text="ABA" style="-fx-font-size: 16px;">
+                            <font><Font size="16"/></font>
+                        </Label>
+                    </HBox>
+                </VBox>
+            </GridPane>
+
+            <!-- Items Table -->
+            <VBox spacing="0" prefWidth="750" style="-fx-border-color: #d1d5db; -fx-border-width: 1;">
+                <!-- Table Header -->
+                <HBox style="-fx-background-color: white; -fx-border-color: #d1d5db; -fx-border-width: 0 0 2 0; -fx-padding: 15;">
+                    <Label text="No" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 80;">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+                    <Label text="Description" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 480;">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Line Total" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 150; -fx-alignment: center-right;">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+                </HBox>
+
+                <!-- Items Container - Dynamic rows -->
+                <VBox fx:id="itemsContainer" spacing="0"/>
+
+                <!-- Totals Section - Inside table -->
+                <VBox spacing="0" style="-fx-padding: 20 15 15 15;">
+                    <!-- Sub Total -->
+                    <HBox alignment="CENTER_RIGHT" spacing="30" style="-fx-padding: 12; -fx-background-color: #f9fafb;">
+                        <Label text="Sub Total" style="-fx-font-size: 16px; -fx-font-weight: bold;">
+                            <font><Font name="System Bold" size="16"/></font>
+                        </Label>
+                        <Label fx:id="subtotalLabel" text="983.00"
+                               style="-fx-font-size: 16px; -fx-min-width: 150; -fx-alignment: center-right;">
+                            <font><Font size="16"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Tax -->
+                    <HBox alignment="CENTER_RIGHT" spacing="30" style="-fx-padding: 12; -fx-background-color: #f9fafb;">
+                        <Label text="Tax" style="-fx-font-size: 16px; -fx-font-weight: bold;">
+                            <font><Font name="System Bold" size="16"/></font>
+                        </Label>
+                        <Label fx:id="taxLabel" text="98.3"
+                               style="-fx-font-size: 16px; -fx-min-width: 150; -fx-alignment: center-right;">
+                            <font><Font size="16"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Due Total -->
+                    <HBox alignment="CENTER_RIGHT" spacing="30"
+                          style="-fx-padding: 15 12; -fx-border-color: #000000; -fx-border-width: 2 0 0 0;">
+                        <Label text="Due Total" style="-fx-font-size: 20px; -fx-font-weight: bold;">
+                            <font><Font name="System Bold" size="20"/></font>
+                        </Label>
+                        <Label fx:id="dueTotalLabel" text="1081.00"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-min-width: 150; -fx-alignment: center-right;">
+                            <font><Font name="System Bold" size="20"/></font>
+                        </Label>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- Pay Now Button -->
+            <Button text="Pay Now" onAction="#handlePayNow"
+                    style="-fx-background-color: #0ea5e9; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 15 80; -fx-background-radius: 8; -fx-cursor: hand;">
+                <font><Font name="System Bold" size="16"/></font>
+            </Button>
+
+            <!-- Footer -->
+            <VBox alignment="CENTER" spacing="8" style="-fx-padding: 20 0 0 0;">
+                <Separator prefWidth="750" style="-fx-background-color: #0ea5e9; -fx-pref-height: 2;"/>
+                <Label text="Cambodia, PhnomPenh," style="-fx-font-size: 14px; -fx-text-fill: #6b7280;">
+                    <font><Font size="14"/></font>
+                </Label>
+                <Label text="Khan Pou Senchey, Songkat Kakab 1" style="-fx-font-size: 14px; -fx-text-fill: #6b7280;">
+                    <font><Font size="14"/></font>
+                </Label>
+            </VBox>
+
+            <!-- Print and Download Icons -->
+            <HBox spacing="40" alignment="CENTER" style="-fx-padding: 10 0;">
+                <Button text="🖨️" onAction="#handlePrint"
+                        style="-fx-font-size: 28px; -fx-background-color: transparent; -fx-cursor: hand; -fx-border-color: transparent;">
+                    <font><Font size="28"/></font>
+                </Button>
+                <Button text="💾" onAction="#handleDownload"
+                        style="-fx-font-size: 28px; -fx-background-color: transparent; -fx-cursor: hand; -fx-border-color: transparent;">
+                    <font><Font size="28"/></font>
+                </Button>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

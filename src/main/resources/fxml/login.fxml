@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.num.edu.pos_computer_num.controller.LoginController"
+           style="-fx-background-color: linear-gradient(to bottom right, #1f2937, #111827);">
+
+    <!-- Center Glass Card -->
+    <VBox alignment="CENTER" spacing="25"
+          style="-fx-background-color: rgba(255,255,255,0.06);
+                 -fx-background-radius: 18;
+                 -fx-padding: 50 60;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 25, 0, 0, 5);"
+          maxWidth="480">
+
+        <!-- Title -->
+        <VBox alignment="CENTER" spacing="10">
+            <Label text="Welcome Back"
+                   style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold;">
+                <font><Font size="32"/></font>
+            </Label>
+
+            <Label text="Login to continue using POS System"
+                   style="-fx-text-fill: #9ca3af; -fx-font-size: 14px;"/>
+        </VBox>
+
+        <!-- Username Input -->
+        <VBox spacing="6" maxWidth="1000">
+            <Label text="Username" style="-fx-text-fill: #d1d5db;"/>
+            <HBox spacing="10"
+                  style="-fx-background-color: #374151;
+                         -fx-background-radius: 10;
+                         -fx-padding: 12 15;">
+                <TextField fx:id="usernameField"
+                           promptText="Enter username"
+                           style="-fx-background-color: transparent;
+                                  -fx-text-fill: white;
+                                  -fx-prompt-text-fill: #6b7280;"/>
+            </HBox>
+        </VBox>
+
+        <!-- Password Input -->
+        <VBox spacing="6" maxWidth="1000">
+            <Label text="Password" style="-fx-text-fill: #d1d5db;"/>
+            <HBox spacing="10"
+                  style="-fx-background-color: #374151;
+                         -fx-background-radius: 10;
+                         -fx-padding: 12 15;">
+                <PasswordField fx:id="passwordField"
+                               promptText="Enter password"
+                               style="-fx-background-color: transparent;
+                                      -fx-text-fill: white;
+                                      -fx-prompt-text-fill: #6b7280;"/>
+            </HBox>
+        </VBox>
+
+        <!-- Remember + Forgot -->
+        <HBox alignment="CENTER_LEFT">
+            <CheckBox fx:id="rememberMeCheckbox"
+                      text="Remember me"
+                      style="-fx-text-fill: #d1d5db;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Hyperlink text="Forgot?"
+                       style="-fx-text-fill: #60a5fa; -fx-underline: true;"/>
+        </HBox>
+
+        <!-- Error Label -->
+        <Label fx:id="errorLabel"
+               visible="false"
+               managed="false"
+               style="-fx-text-fill: #ef4444;
+                      -fx-font-size: 13px;
+                      -fx-font-weight: bold;"/>
+
+        <!-- Login Button -->
+        <Button fx:id="loginButton"
+                text="Login"
+                onAction="#handleLogin"
+                prefHeight="52"
+                maxWidth="Infinity"
+                style="-fx-background-color: #1E90FF;
+                       -fx-text-fill: white;
+                       -fx-font-size: 16px;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 10;
+                       -fx-cursor: hand;"/>
+
+        <!-- Register Link -->
+        <HBox alignment="CENTER" spacing="5">
+            <Label text="Don't have an account?"
+                   style="-fx-text-fill: #d1d5db;"/>
+            <Hyperlink text="Register"
+                       onAction="#handleRegister"
+                       style="-fx-text-fill: #3b82f6;
+                              -fx-font-weight: bold;"/>
+        </HBox>
+
+    </VBox>
+</StackPane>

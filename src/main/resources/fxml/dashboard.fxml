@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.num.edu.pos_computer_num.controller.DashboardController">
+
+    <!-- SIMPLE SIDEBAR - NO COMPONENT -->
+    <left>
+        <!-- Just this one line! -->
+        <fx:include source="components/sidebar.fxml"/>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox spacing="0">
+
+            <!-- Header Bar -->
+            <HBox alignment="CENTER_LEFT" spacing="20"
+                  style="-fx-background-color: white; -fx-padding: 25 40; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);">
+
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label fx:id="welcomeLabel" text="Welcome back, Admin!"
+                           style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+                    <Label fx:id="dateLabel" text="Saturday, December 15, 2025"
+                           style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- Main Content -->
+            <ScrollPane fitToWidth="true" fitToHeight="true"
+                        style="-fx-background: transparent; -fx-border-color: transparent;" hbarPolicy="NEVER">
+
+                <VBox spacing="30" style="-fx-padding: 40;">
+
+                    <!-- Stats Cards - SOLID COLORS ONLY -->
+                    <HBox spacing="25">
+
+                        <!-- Revenue - Purple -->
+                        <VBox spacing="15" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: #667eea; -fx-background-radius: 16; -fx-padding: 28;">
+                            <Label text="Total Revenue"
+                                   style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 14px;"/>
+                            <Label fx:id="totalSalesLabel" text="0.00"
+                                   style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+                        </VBox>
+
+                        <!-- Orders - Pink -->
+                        <VBox spacing="15" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: #f093fb; -fx-background-radius: 16; -fx-padding: 28;">
+                            <Label text="Total Orders"
+                                   style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 14px;"/>
+                            <Label fx:id="todayOrdersLabel" text="0"
+                                   style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+                        </VBox>
+
+                        <!-- Customers - Blue -->
+                        <VBox spacing="15" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: #4facfe; -fx-background-radius: 16; -fx-padding: 28;">
+                            <Label text="Total Customers"
+                                   style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 14px;"/>
+                            <Label fx:id="totalCustomersLabel" text="0"
+                                   style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+                        </VBox>
+
+                        <!-- Products - Orange -->
+                        <VBox spacing="15" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: #fa709a; -fx-background-radius: 16; -fx-padding: 28;">
+                            <Label text="Total Products"
+                                   style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 14px;"/>
+                            <Label fx:id="totalProductsLabel" text="0"
+                                   style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- Quick Actions -->
+                    <VBox spacing="18">
+                        <Label text="Quick Actions"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+                        <HBox spacing="20">
+
+                            <VBox spacing="15" alignment="CENTER" HBox.hgrow="ALWAYS" onMouseClicked="#handleMenu"
+                                  style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 30; -fx-cursor: hand;">
+                                <Text text="📦" style="-fx-font-size: 48px;"/>
+                                <Label text="New Order" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                <Label text="Start a new sale" style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                            </VBox>
+
+                            <VBox spacing="15" alignment="CENTER" HBox.hgrow="ALWAYS" onMouseClicked="#handleProducts"
+                                  style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 30; -fx-cursor: hand;">
+                                <Text text="📦" style="-fx-font-size: 48px;"/>
+                                <Label text="Add Product" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                <Label text="Expand inventory" style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                            </VBox>
+
+                            <VBox spacing="15" alignment="CENTER" HBox.hgrow="ALWAYS" onMouseClicked="#handleReports"
+                                  style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 30; -fx-cursor: hand;">
+                                <Text text="📊" style="-fx-font-size: 48px;"/>
+                                <Label text="View Reports" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                <Label text="Analytics &amp; insights" style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                            </VBox>
+
+                            <VBox spacing="15" alignment="CENTER" HBox.hgrow="ALWAYS" onMouseClicked="#handleCustomers"
+                                  style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 30; -fx-cursor: hand;">
+                                <Text text="👥" style="-fx-font-size: 48px;"/>
+                                <Label text="Customers" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                <Label text="Manage profiles" style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                            </VBox>
+
+                        </HBox>
+                    </VBox>
+
+                    <!-- Today's Summary & Low Stock -->
+                    <HBox spacing="25">
+
+                        <VBox spacing="20" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 30;">
+
+                            <Label text="Today's Summary"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+                            <VBox spacing="16">
+                                <HBox spacing="15" alignment="CENTER_LEFT"
+                                      style="-fx-background-color: #f0fdf4; -fx-background-radius: 10; -fx-padding: 16;">
+                                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                        <Label text="Completed Orders"
+                                               style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                                        <Label fx:id="completedOrdersLabel" text="0"
+                                               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                                    </VBox>
+                                </HBox>
+
+                                <HBox spacing="15" alignment="CENTER_LEFT"
+                                      style="-fx-background-color: #fef3c7; -fx-background-radius: 10; -fx-padding: 16;">
+                                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                        <Label text="Pending Orders"
+                                               style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                                        <Label fx:id="pendingOrdersLabel" text="0"
+                                               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                        <VBox spacing="20" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 30;">
+
+                            <Label text="Low Stock Alert"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+                            <VBox spacing="12" alignment="CENTER"
+                                  style="-fx-background-color: #fef2f2; -fx-background-radius: 12; -fx-padding: 30;">
+                                <Text text="⚠️" style="-fx-font-size: 48px;"/>
+                                <Label fx:id="lowStockLabel" text="0"
+                                       style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #ef4444;"/>
+                                <Label text="Items need restocking"
+                                       style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                            </VBox>
+
+                            <Button text="View Details" maxWidth="Infinity" onAction="#handleProducts"
+                                    style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 12; -fx-cursor: hand;"/>
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+            </ScrollPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>

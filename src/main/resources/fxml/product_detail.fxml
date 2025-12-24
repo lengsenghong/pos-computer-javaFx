@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.num.edu.pos_computer_num.controller.ProductDetailController"
+            style="-fx-background-color: #f8fafc;">
+
+    <!-- MODERN TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: white; -fx-padding: 20 30;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 2);">
+
+            <!-- Back Button -->
+            <Button onAction="#handleBack" styleClass="back-btn"
+                    style="-fx-background-color: #f3f4f6; -fx-background-radius: 50;
+                           -fx-min-width: 44; -fx-min-height: 44; -fx-cursor: hand;">
+                <graphic>
+                    <Label text="◀️" style="-fx-font-size: 20px;"/>
+                </graphic>
+            </Button>
+
+            <VBox spacing="4">
+                <Label text="📦 Product Details"
+                       style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #0f172a;">
+                    <font><Font name="System Bold" size="24"/></font>
+                </Label>
+                <Label text="View complete product information"
+                       style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+            </VBox>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background-color: transparent; -fx-border-color: transparent;"
+                    hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+
+            <HBox spacing="40" style="-fx-padding: 40;">
+
+                <!-- LEFT: PRODUCT IMAGE -->
+                <VBox spacing="20" alignment="TOP_CENTER" prefWidth="500">
+
+                    <!-- Main Image -->
+                    <VBox alignment="CENTER"
+                          style="-fx-background-color: white; -fx-padding: 40;
+                                 -fx-background-radius: 20;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 4);">
+                        <ImageView fx:id="productImageView" fitWidth="420" fitHeight="350"
+                                   preserveRatio="true">
+                        </ImageView>
+                    </VBox>
+
+                    <!-- Stock Progress -->
+                    <VBox spacing="12"
+                          style="-fx-background-color: white; -fx-padding: 24;
+                                 -fx-background-radius: 16;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 2);">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="📊" style="-fx-font-size: 18px;"/>
+                            <Label text="Stock Status"
+                                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+                        </HBox>
+
+                        <ProgressBar fx:id="stockProgressBar" prefWidth="450" prefHeight="12"
+                                     progress="0.5"
+                                     style="-fx-accent: #10b981; -fx-background-radius: 6;"/>
+
+                        <Label fx:id="stockLabel" text="📦 20 items in stock"
+                               style="-fx-font-size: 13px; -fx-text-fill: #10b981; -fx-font-weight: 600;"/>
+                    </VBox>
+
+                </VBox>
+
+                <!-- RIGHT: PRODUCT INFO -->
+                <VBox spacing="25" HBox.hgrow="ALWAYS">
+
+                    <!-- Product Name -->
+                    <VBox spacing="10">
+                        <Label fx:id="productNameLabel" text="MSI Cyborg"
+                               wrapText="true"
+                               style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #0f172a;">
+                            <font><Font name="System Bold" size="34"/></font>
+                        </Label>
+
+                        <!-- Category Badge -->
+                        <HBox spacing="8">
+                            <Label text="💻 Laptop"
+                                   style="-fx-background-color: #dbeafe; -fx-text-fill: #1e40af;
+                                          -fx-padding: 6 14; -fx-background-radius: 20;
+                                          -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                            <Label text="✅ In Stock"
+                                   style="-fx-background-color: #d1fae5; -fx-text-fill: #065f46;
+                                          -fx-padding: 6 14; -fx-background-radius: 20;
+                                          -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                        </HBox>
+                    </VBox>
+
+                    <Separator style="-fx-background-color: #e2e8f0;"/>
+
+                    <!-- Price Section -->
+                    <VBox spacing="10"
+                          style="-fx-background-color: #f8fafc; -fx-padding: 20; -fx-background-radius: 14;">
+
+                        <Label text="💰 Price"
+                               style="-fx-font-size: 14px; -fx-text-fill: #64748b; -fx-font-weight: 600;"/>
+
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label fx:id="originalPriceLabel" text="929.99"
+                                   style="-fx-font-size: 20px; -fx-text-fill: #94a3b8; -fx-strikethrough: true;">
+                                <font><Font size="20"/></font>
+                            </Label>
+                            <Label fx:id="salePriceLabel" text="899.99"
+                                   style="-fx-font-size: 42px; -fx-font-weight: bold; -fx-text-fill: #10b981;">
+                                <font><Font name="System Bold" size="42"/></font>
+                            </Label>
+                            <Label text="🔥 Save $30!"
+                                   style="-fx-background-color: #fee2e2; -fx-text-fill: #dc2626;
+                                          -fx-padding: 6 12; -fx-background-radius: 20;
+                                          -fx-font-size: 13px; -fx-font-weight: 700;"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Description -->
+                    <VBox spacing="12"
+                          style="-fx-background-color: white; -fx-padding: 24;
+                                 -fx-background-radius: 16;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 2);">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="📝" style="-fx-font-size: 18px;"/>
+                            <Label text="Product Description"
+                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;">
+                                <font><Font name="System Bold" size="16"/></font>
+                            </Label>
+                        </HBox>
+
+                        <ScrollPane fitToWidth="true" prefHeight="280"
+                                    style="-fx-background-color: #f8fafc;
+                                           -fx-background-radius: 10; -fx-border-color: #e2e8f0;
+                                           -fx-border-radius: 10; -fx-border-width: 1;">
+                            <TextArea fx:id="descriptionTextArea" editable="false" wrapText="true"
+                                      style="-fx-background-color: transparent; -fx-border-color: transparent;
+                                             -fx-font-size: 13px; -fx-text-fill: #475569; -fx-padding: 12;"
+                                      text="-CPU / Processor : Intel® Core™ 7 240H (P-Core 1.80GHz up to 5.2 GHz, 24M Cache, 10cores)&#10;-Operating System : Window 11 Home&#10;-RAM / Memory : 16GB DDR5-5600 (8GBX2 Slots Max 64GB)&#10;-Storage : 512GB NVMe PCIe SSD Gen4x4 (Support Change)&#10;-Graphic : NVIDIA® GeForce RTX™ 5050 8GB Laptop GPU, GDDR7&#10;-Display : 15.6&quot; FHD (1920*1080), 144Hz 45%NTSC IPS-Level&#10;-Optical Drive: None&#10;-Wireless: Gb LAN 802.11 ax Wi-Fi 6E + Bluetooth v5.3&#10;-Network: None&#10;-Audio : 2x 2W Speaker&#10;-Webcam: HD type (30fps@720p)&#10;-Ports : 1x Mic-in/Headphone-out Combo Jack&#10;        1x Type-C (USB3.2 Gen1 / DisplayPort™)&#10;        2x Type-A USB3.2 Gen1&#10;        1x HDMI™ 2.1 (4K @ 60Hz)&#10;-Keyboard: Single Backlit RGB Keyboard (Blue)&#10;-Finger Print: None&#10;-Battery: 4 cell, 55.2WHr&#10;-Weight: 1.98 kg&#10;-Color: Translucent Black&#10;-Warranty: 2 Years on part n Services&#10;-What's in box: MSI Essential Backpack, MSI Gaming Mouse_ M88">
+                            </TextArea>
+                        </ScrollPane>
+                    </VBox>
+
+                    <!-- Quantity & Purchase Section -->
+                    <VBox spacing="20"
+                          style="-fx-background-color: white; -fx-padding: 28;
+                                 -fx-background-radius: 16;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 2);">
+
+                        <!-- Quantity Controls -->
+                        <VBox spacing="14">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="🔢" style="-fx-font-size: 18px;"/>
+                                <Label text="Quantity"
+                                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;">
+                                    <font><Font name="System Bold" size="16"/></font>
+                                </Label>
+                            </HBox>
+
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <!-- Decrease Button -->
+                                <Button fx:id="decreaseBtn" text="−" onAction="#handleDecrease"
+                                        style="-fx-background-color: #f3f4f6; -fx-text-fill: #475569;
+                                               -fx-font-size: 24px; -fx-font-weight: bold;
+                                               -fx-min-width: 50; -fx-min-height: 50;
+                                               -fx-background-radius: 10; -fx-cursor: hand;
+                                               -fx-border-color: #e2e8f0; -fx-border-width: 2; -fx-border-radius: 10;">
+                                    <font><Font name="System Bold" size="24"/></font>
+                                </Button>
+
+                                <!-- Quantity Field -->
+                                <TextField fx:id="quantityField" text="1" alignment="CENTER"
+                                           style="-fx-font-size: 20px; -fx-font-weight: bold;
+                                                  -fx-min-width: 100; -fx-max-width: 100;
+                                                  -fx-background-color: white;
+                                                  -fx-border-color: #e2e8f0; -fx-border-radius: 10;
+                                                  -fx-background-radius: 10; -fx-padding: 12; -fx-border-width: 2;">
+                                    <font><Font name="System Bold" size="20"/></font>
+                                </TextField>
+
+                                <!-- Increase Button -->
+                                <Button fx:id="increaseBtn" text="+" onAction="#handleIncrease"
+                                        style="-fx-background-color: #10b981; -fx-text-fill: white;
+                                               -fx-font-size: 24px; -fx-font-weight: bold;
+                                               -fx-min-width: 50; -fx-min-height: 50;
+                                               -fx-background-radius: 10; -fx-cursor: hand;
+                                               -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.3), 10, 0, 0, 3);">
+                                    <font><Font name="System Bold" size="24"/></font>
+                                </Button>
+                            </HBox>
+
+                            <Label fx:id="maxPurchaseLabel" text="⚠️ Maximum purchase: 5 items"
+                                   style="-fx-font-size: 12px; -fx-text-fill: #f59e0b; -fx-font-weight: 600;"/>
+                        </VBox>
+
+                        <Separator style="-fx-background-color: #e2e8f0;"/>
+
+                        <!-- Action Buttons -->
+                        <VBox spacing="12">
+                            <!-- Buy Now Button -->
+                            <Button text="💳 Buy Now" onAction="#handleBuyNow"
+                                    style="-fx-background-color: #10b981; -fx-text-fill: white;
+                                           -fx-font-size: 17px; -fx-font-weight: bold;
+                                           -fx-padding: 18 0; -fx-background-radius: 12; -fx-cursor: hand;
+                                           -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.4), 15, 0, 0, 5);"
+                                    maxWidth="Infinity">
+                                <font><Font name="System Bold" size="17"/></font>
+                            </Button>
+
+                            <!-- Add to Cart Button -->
+                            <Button text="🛒 Add to Cart" onAction="#handleAddToCart"
+                                    style="-fx-background-color: #3b82f6; -fx-text-fill: white;
+                                           -fx-font-size: 17px; -fx-font-weight: bold;
+                                           -fx-padding: 18 0; -fx-background-radius: 12; -fx-cursor: hand;
+                                           -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.4), 15, 0, 0, 5);"
+                                    maxWidth="Infinity">
+                                <font><Font name="System Bold" size="17"/></font>
+                            </Button>
+                        </VBox>
+
+                        <!-- Info Box -->
+                        <HBox spacing="10" alignment="CENTER_LEFT"
+                              style="-fx-background-color: #f0f9ff; -fx-padding: 14; -fx-background-radius: 10;">
+                            <Label text="ℹ️" style="-fx-font-size: 16px;"/>
+                            <Label text="Free shipping on orders over $1,000"
+                                   wrapText="true"
+                                   style="-fx-font-size: 12px; -fx-text-fill: #075985; -fx-font-weight: 600;"
+                                   HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+
+                </VBox>
+
+            </HBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
